@@ -30,8 +30,9 @@ public class PesMovimiento : MonoBehaviour
     float o2;                               // Se mide en burbujas: 5 burbujas = 5
     int aguas = 0;                          // Cuantos colliders de agua toca el pez (>0 = esta en el agua)
 
-    public GameObject pantallaGameOver; // Panel de game over (desactivado al inicio)
-    public Camara camara;               // Arrastra aqui la Main Camera (para que deje de girar)
+    public GameObject pantallaSinOxigeno;   // Game over cuando se acaba el oxigeno (desactivado al inicio)
+    public GameObject pantallaCloro;        // Game over cuando muere por el cloro (desactivado al inicio)
+    public Camara camara;                   // Arrastra aqui la Main Camera (para que deje de girar)
     bool muerto = false;
 
     void Awake()
@@ -117,16 +118,17 @@ public class PesMovimiento : MonoBehaviour
         for (int i = 0; i < burbujas.Length; i++)
             burbujas[i].SetActive(o2 > i);
 
-        if (o2 <= 0) GameOver();
+        if (o2 <= 0) GameOver(pantallaSinOxigeno);
 
         grounded = false;   // Se vuelve a calcular en el siguiente paso de fisica
     }
 
-    void GameOver()
+    // Recibe la pantalla que se debe mostrar segun como murio
+    void GameOver(GameObject pantalla)
     {
-        if (muerto) return;   // Evita activarlo dos veces
+        if (muerto) return;   // Evita activarlo dos veces (solo cuenta la primera causa)
         muerto = true;
-        pantallaGameOver.SetActive(true);
+        pantalla.SetActive(true);
         if (camara != null) camara.enabled = false;
         Cursor.lockState = CursorLockMode.None;   // Liberar el mouse para el boton
     }
@@ -142,7 +144,7 @@ public class PesMovimiento : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("peligro"))
         {
-            GameOver();
+            GameOver(pantallaCloro);
         }
         if (collision.gameObject.CompareTag("awa"))     //O2
         {
@@ -159,6 +161,4 @@ public class PesMovimiento : MonoBehaviour
             print("aire " + aguas);
         }
     }
-    
-
 }
