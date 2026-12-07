@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Asets/Scenes/lvl2Cocina.unity
     guid: f35e02cc3c321674d8f007a754055450
+  - enabled: 1
+    path: Assets/Asets/Scenes/lvl3Banio.unity
+    guid: e6a3b0691bc12d74d879868237b55c3f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

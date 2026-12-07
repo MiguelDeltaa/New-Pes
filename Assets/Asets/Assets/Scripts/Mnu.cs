@@ -30,5 +30,10 @@ public void cambio2()
         SceneManager.LoadScene(2);
 
     }
+    public void nivel3()
+    {
+        SceneManager.LoadScene(3);
+
+    }
 }
 
